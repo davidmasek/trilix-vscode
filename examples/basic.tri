@@ -1,0 +1,34 @@
+// some examples of syntax highliting
+// for example, comments are green
+var x
+var y = "foo"
+y = 123
+y = 1.2 + (1 / 3)
+
+if x != y {
+    print("hey " + y)    
+}
+
+fun make_pasta(cheese) {
+    enough = false
+    grated = 0
+    while !enough {
+        if grated > 100 {
+            enough = true
+        }
+        grated = grated + 1
+    }
+}
+
+foo.bar = x.y.z()
+
+if true or false {
+    print(true == false)
+    if 1 <= 2 {
+        goobly_goo(x, y, z - 2)
+    } else {
+        bleep(foo == (1/2))
+    }
+}
+
+

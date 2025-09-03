@@ -1,0 +1,126 @@
+{
+	"$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+	"name": "trilix",
+	"patterns": [
+		{
+			"include": "#comments"
+		},
+		{
+			"include": "#strings"
+		},
+		{
+			"include": "#expressions"
+		},
+		{
+			"include": "#literals"
+		},
+		{
+			"include": "#keywords"
+		},
+		{
+			"include": "#callables"
+		},
+		{
+			"include": "#identifiers"
+		}
+	],
+	"repository": {
+		"literals": {
+			"patterns": [
+				{
+					"name": "constant.numeric.trilix",
+					"match": "\\b[0-9]+(?:\\.[0-9]+)?\\b"
+				},
+				{
+					"name": "constant.language.null.trilix",
+					"match": "\\b(nil)\\b"
+				},
+				{
+					"name": "constant.language.boolean.trilix",
+					"match": "\\b(true|false)\\b"
+				}
+			]
+		},
+		"keywords": {
+			"patterns": [
+				{
+					"name": "keyword.control.trilix",
+					"match": "\\b(if|else|while|for|return|and|or)\\b"
+				},
+				{
+					"name": "variable.language.this.trilix",
+					"match": "\\b(this)\\b"
+				},
+				{
+					"name": "keyword",
+					"match": "\\b(fun|var)\\b"
+				}
+			]
+		},
+		"expressions": {
+			"patterns": [
+				{
+					"match": "\\b(var)\\s+([A-Za-z_][A-Za-z0-9_]*)\\b",
+					"captures": {
+						"1": {
+							"name": "storage.type.trilix"
+						},
+						"2": {
+							"name": "support.variable.trilix"
+						}
+					}
+				},
+				{
+					"match": "\\b(fun)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*\\(([A-Za-z0-9_,\\s]*)\\)",
+					"captures": {
+						"1": {
+							"name": "storage.type.function.trilix"
+						},
+						"2": {
+							"name": "entity.name.function.trilix"
+						},
+						"3": {
+							"patterns": [
+								{
+									"match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b",
+									"name": "variable.parameter.trilix"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		"callables": {
+			"patterns": [
+				{
+					"match": "([A-Za-z_][A-Za-z0-9_]*)\\(",
+					"name": "support.function.trilix"
+				}
+			]
+		},
+		"strings": {
+			"name": "string.quoted.double.trilix",
+			"begin": "\"",
+			"end": "\"",
+			"patterns": []
+		},
+		"comments": {
+			"patterns": [
+				{
+					"name": "comment.line.double-slash.trilix",
+					"match": "\\/\\/.*"
+				}
+			]
+		},
+		"identifiers": {
+			"patterns": [
+				{
+					"name": "variable.name",
+					"match": "[A-Za-z_][A-Za-z0-9_]*"
+				}
+			]
+		}
+	},
+	"scopeName": "source.trilix"
+}

@@ -1,0 +1,44 @@
+{
+    "name": "trilix-vscode",
+    "displayName": "trilix",
+    "description": "trilix syntax highlighting",
+    "version": "0.0.1",
+    "publisher": "davidmasek",
+    "icon": "trilix.png",
+    "engines": {
+        "vscode": "^1.0.0"
+    },
+    "categories": [
+        "Programming Languages"
+    ],
+    "contributes": {
+        "languages": [
+            {
+                "id": "trilix",
+                "aliases": [
+                    "tri"
+                ],
+                "extensions": [
+                    ".tri"
+                ],
+                "configuration": "./language-configuration.json"
+            }
+        ],
+        "grammars": [
+            {
+                "language": "trilix",
+                "scopeName": "source.trilix",
+                "path": "./syntaxes/trilix.tmLanguage.json"
+            }
+        ]
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/davidmasek/trilix-vscode.git"
+    },
+    "keywords": [
+        "trilix",
+        "trilix-language"
+    ],
+    "homepage": "https://github.com/davidmasek/trilix-vscode"
+}
